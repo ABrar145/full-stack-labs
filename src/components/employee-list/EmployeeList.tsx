@@ -1,3 +1,4 @@
+import { useState } from "react";
 import employeesJson from "../../data/employees.json";
 
 interface EmployeeDepartment {
@@ -6,6 +7,7 @@ interface EmployeeDepartment {
 }
 
 export function EmployeeList() {
+  const [search, setSearch] = useState("");
   const departmentsEmployees = new Array<EmployeeDepartment>();
 
   const populateDepartmentEmployees = () => {
@@ -22,9 +24,26 @@ export function EmployeeList() {
   };
   populateDepartmentEmployees();
 
+  const filterDepartments = departmentsEmployees
+  .map((dept) => ({
+    department: dept.department,
+    employees: dept.employees.filter(
+      (emp) =>
+        emp.toLowerCase().includes(search.toLowerCase()) ||
+      dept.department.toLowerCase().includes(search.toLowerCase())
+    )
+  }))
+  .filter((dept) => dept.employees.length > 0);
   return (
     <main>
       <h2>Employee Directory</h2>
+
+      <input
+        type="text"
+        placeholder="Search by name or department"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
 
       <div id="employee-list">
         {departmentsEmployees.map((x, i) => (
