@@ -24,7 +24,7 @@ export function EmployeeList() {
   };
   populateDepartmentEmployees();
 
-  const filterDepartments = departmentsEmployees
+  const filteredDepartments = departmentsEmployees
   .map((dept) => ({
     department: dept.department,
     employees: dept.employees.filter(
@@ -46,7 +46,7 @@ export function EmployeeList() {
       />
 
       <div id="employee-list">
-        {departmentsEmployees.map((x, i) => (
+        {filteredDepartments.map((x, i) => (
           <div key={i}>
             <h2>{x.department}</h2>
             <ul>

@@ -5,6 +5,7 @@ import { Footer } from "./components/footer/footer";
 import Header from "./components/header/Header";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import Organization from "./components/organization/Organization";
+import { useEntryForm } from "./hooks/useEntryForm";
 
 function App() {
   return (
@@ -21,6 +22,8 @@ function App() {
         <Route path="/" element={<EmployeeList />} />
         <Route path="/employees" element={<EmployeeList />} />
         <Route path="/organization" element={<Organization />} />
+
+      
       </Routes>
       <EmployeeList />
       <Footer />
