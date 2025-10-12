@@ -4,5 +4,5 @@ export interface Role {
   id: string;
   title: string;
   department: DepartmentType;
-  isFilled: boolean;     // Business rule check (no duplicate filled roles)
+  isFilled: boolean;     //no duplicate filled roles
 }
